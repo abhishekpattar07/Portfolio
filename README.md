@@ -13,7 +13,7 @@ Use Node.js 22.13 or newer and run `npm ci`.
 
 ## Deploy to Cloudflare Workers
 
-In Workers & Pages, import the GitHub repository `abhishekpattar07/Portfolio`. Use branch `main`, project name `abhishek-pattar-portfolio`, and the repository root. Leave the build command blank. The deploy command is `npx wrangler deploy`. The Wrangler configuration runs `npm run build` and serves the Vite output from `dist`.
+In Workers & Pages, import the GitHub repository `abhishekpattar07/Portfolio`. Use branch `main`, project name `portfolio`, and the repository root. Leave the build command blank. The deploy command is `npx wrangler deploy`. The Wrangler configuration runs `npm run build` and serves the Vite output from `dist`.
 
 For a local deployment, use `npx wrangler login` followed by `npm run deploy`. Keep account credentials outside the repository.
 
