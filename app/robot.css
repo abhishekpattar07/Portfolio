@@ -1,0 +1,280 @@
+.guidebot {
+  position: absolute;
+  isolation: isolate;
+  aspect-ratio: 260/320;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  --dx: 8px;
+  --dy: 9px;
+}
+.guidebot .apmodel,
+.guidebot .robot-action {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 1;
+  filter: none;
+}
+.robot-action {
+  pointer-events: auto;
+}
+.guidebot .floor-ring {
+  position: absolute;
+  bottom: 2%;
+  left: 10%;
+  width: 66%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #03206380,
+    #419eff30 55%,
+    #95faff55 66%,
+    #efffff 69%,
+    #45adff80 73%,
+    transparent 75%
+  );
+  box-shadow: 0 0 11px #3bcfff99;
+  animation: shadow-pulse 3s infinite ease-in-out;
+}
+.bot-air {
+  animation: bot-fly 6s infinite ease-in-out;
+}
+.bot-head {
+  transform-origin: 108px 132px;
+  animation: bot-nod 5.3s infinite ease-in-out;
+}
+.bot-neck {
+  transform-origin: 108px 134px;
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 0.35s ease-out;
+}
+.bot-look {
+  transform: translate(var(--gaze, 0px), var(--nod, 0px));
+  transition: transform 0.25s ease-out;
+}
+.bot-blink {
+  transform-origin: 116px 84px;
+  filter: drop-shadow(0 0 4px #26c3ff);
+  animation: blink 4.2s linear infinite;
+}
+.signal {
+  filter: drop-shadow(0 0 5px #269dff);
+  animation: pulse 1s infinite alternate;
+}
+.bot-arm {
+  transform-origin: 150px 157px;
+  animation: bot-arm 5s ease-in-out infinite;
+}
+.wave-joint {
+  transform-origin: 184px 176px;
+  animation: wave 4s ease-in-out infinite;
+}
+.wave-hand {
+  transform-origin: 210px 134px;
+  animation: wrist 2.3s ease-in-out infinite;
+}
+.swing-arm {
+  transform-origin: 70px 158px;
+  animation: swing 3s ease-in-out infinite;
+}
+.bot-leg {
+  transform-origin: 91px 209px;
+  animation: leg 3s ease-in-out infinite;
+}
+.leftleg {
+  animation-delay: -1.5s;
+}
+.present .bot-arm {
+  animation: offer 4s infinite ease-in-out;
+}
+.present .wave-joint {
+  animation: extend 3s infinite ease-in-out;
+}
+.cheer .swing-arm {
+  animation: cheer 4s infinite ease-in-out;
+}
+.robot-action:hover .wave-joint,
+.robot-action:focus-visible .wave-joint {
+  animation-duration: 1.4s;
+}
+@keyframes bot-fly {
+  0%,
+  100% {
+    transform: translate(0px, -2px);
+  }
+  25% {
+    transform: translate(var(--dx), calc(-1 * var(--dy)));
+  }
+  50% {
+    transform: translate(0px, 3px);
+  }
+  75% {
+    transform: translate(calc(-1 * var(--dx)), calc(-1 * var(--dy)));
+  }
+}
+@keyframes bot-nod {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  28% {
+    transform: rotate(8deg);
+  }
+  45%,
+  55% {
+    transform: rotate(4deg) translateY(5px);
+  }
+  80% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes blink {
+  0%,
+  30%,
+  34%,
+  79%,
+  83%,
+  100% {
+    transform: scaleY(1);
+  }
+  32%,
+  81% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes wave {
+  0%,
+  42%,
+  100% {
+    transform: rotate(12deg);
+  }
+  10%,
+  30% {
+    transform: rotate(-25deg);
+  }
+  20% {
+    transform: rotate(8deg);
+  }
+  57%,
+  85% {
+    transform: rotate(48deg);
+  }
+}
+@keyframes wrist {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(17deg);
+  }
+}
+@keyframes bot-arm {
+  0%,
+  38%,
+  100% {
+    transform: rotate(-25deg);
+  }
+  55%,
+  80% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes swing {
+  50% {
+    transform: rotate(15deg);
+  }
+}
+@keyframes leg {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes offer {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(-35deg);
+  }
+}
+@keyframes extend {
+  0%,
+  100% {
+    transform: rotate(40deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+@keyframes cheer {
+  0%,
+  40%,
+  100% {
+    transform: rotate(10deg);
+  }
+  55%,
+  85% {
+    transform: rotate(72deg);
+  }
+}
+@keyframes shadow-pulse {
+  50% {
+    opacity: 0.6;
+    scale: 0.8;
+  }
+}
+#home .guidebot {
+  width: min(16.8%, 32vh);
+  left: 37.5%;
+  bottom: 29%;
+  --dx: 12px;
+  --dy: 15px;
+}
+#tech .guidebot {
+  left: 2.6%;
+  top: 34%;
+  width: 14.2%;
+}
+#projects .guidebot {
+  left: 2.3%;
+  width: 12.7%;
+  bottom: 25%;
+}
+#achievements .guidebot {
+  left: 5.5%;
+  bottom: 3%;
+  width: 13.3%;
+}
+@media (max-width: 900px) {
+  #home .guidebot {
+    width: 17.5%;
+    --dx: 6px;
+    --dy: 8px;
+  }
+  #tech .guidebot {
+    top: 0;
+    left: 2%;
+    width: 18%;
+  }
+  #projects .guidebot {
+    width: 90px;
+    left: 3%;
+    bottom: 3%;
+  }
+  #achievements .guidebot {
+    width: 18%;
+    bottom: 3%;
+    left: 1%;
+  }
+}
