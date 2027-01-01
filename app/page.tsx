@@ -214,6 +214,50 @@ function Header({
     </header>
   );
 }
+function MonitorDashboard() {
+  const [active, setActive] = useState("home");
+  const [boot, setBoot] = useState(true);
+  useEffect(() => {
+    const t = window.setTimeout(() => setBoot(false), 1200);
+    const watch = () => {
+      const sections = Array.from(document.querySelectorAll("main section"));
+      setActive(sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .42).at(-1)?.id || "home");
+    };
+    watch();
+    window.addEventListener("scroll", watch, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener("scroll", watch); };
+  }, []);
+  const cards = [
+    ["JanaDrishti", "Civic technology", "#projects"],
+    ["StudentStay", "Student housing", "#projects"],
+    ["Splitly", "Expense sharing", "#projects"],
+    ["Achievements", "My milestones", "#achievements"],
+  ];
+  return (
+    <div className="ap-monitor" aria-label="Interactive portfolio dashboard">
+      <style>{`
+        .ap-monitor{position:absolute;left:48.5%;top:25.9%;width:34%;height:31%;clip-path:polygon(3.5% 9%,100% 0,97.5% 100%,0 100%);background:linear-gradient(135deg,#071323,#102b50);color:#fff;z-index:0;padding:3.1% 1.5% 1% 2%;display:flex;flex-direction:column;gap:.45em;font-size:clamp(7px,.85vw,16px);line-height:1.15;box-sizing:border-box;container-type:inline-size}
+        .ap-monitor .ap-status{display:flex;justify-content:space-between;color:#81e9b4;font:600 .75em monospace}
+        .ap-monitor .ap-status span:last-child{color:#a9c9f5}
+        .ap-monitor strong{font-size:1.35em;letter-spacing:-.03em}
+        .ap-monitor small{color:#a9c9f5;font-size:.8em}
+        .ap-monitor .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35em;flex:1;min-height:0}
+        .ap-monitor .ap-grid a{display:flex;flex-direction:column;justify-content:center;gap:.15em;background:#233d60;border:1px solid #52749b;border-radius:.35em;padding:.35em;color:#fff;text-decoration:none;font-size:.85em;min-width:0}
+        .ap-monitor .ap-grid a:hover,.ap-monitor .ap-grid a:focus-visible{background:#1759ac;outline:1px solid #a7d8ff}
+        .ap-monitor .ap-grid small{font-size:.8em}
+        .ap-monitor .ap-terminal{color:#81e9b4;font:.7em monospace}
+        @media(max-width:900px){.ap-monitor{font-size:clamp(5px,1.25vw,11px);gap:.25em}}
+      `}</style>
+      <div className="ap-status"><span>● SYSTEM ONLINE</span><span>AP OS</span></div>
+      {boot ? <><strong>AP / 01000001</strong><small>Initializing workspace…</small></> : <>
+        <strong>{active === "home" ? "Hello, I’m Abhishek." : "Explore " + (nav.find(n => link(n) === active) || "my work")}</strong>
+        <small>BCA Student · Developer · Problem Solver</small>
+        <div className="ap-grid">{cards.map(([name, desc, href]) => <a key={name} href={href}><b>{name}</b><small>{desc}</small></a>)}</div>
+        <div className="ap-terminal">&gt; Ready to innovate_</div>
+      </>}
+    </div>
+  );
+}
 function Hero({ open, replay }: { open: Open; replay: () => void }) {
   const portfolioUrl = new URL("/", window.location.href).href;
   const [lamp, light] = useState(true);
@@ -239,6 +283,7 @@ function Hero({ open, replay }: { open: Open; replay: () => void }) {
   return (
     <section id="home" className={lamp ? "" : "dim"}>
       <div className="scene">
+        <MonitorDashboard />
         <button
           className="lamp"
           title="Switch desk lamp"
