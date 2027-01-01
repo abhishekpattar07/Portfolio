@@ -1713,3 +1713,22 @@ form .trap {
   opacity: 0;
   pointer-events: none;
 }
+
+dialog:has(.proof) {
+  width: min(96vw, 1160px);
+  max-width: 96vw;
+  max-height: 96svh;
+}
+dialog:has(.proof) > div {padding: 14px clamp(10px, 3vw, 32px) 24px}
+.proof h2 {margin: .2em auto; font-size: clamp(20px, 3vw, 30px)}
+.proof-nav {display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;color:#16449b}
+.proof-nav button,.proof-nav a {padding: 10px 14px;border-radius:24px;background:#e0ebff;color:#073eac;min-height:42px}
+.proof-nav button:hover,.proof-nav a:hover {background:#c5ddff}
+.proof-scroll {max-height:60svh;overflow:auto;margin:12px auto;width:min(100%,76svh);border-radius:8px;background:#152139}
+.cert-sheet {overflow:hidden}
+.cert-sheet img {display:block;width:100%;height:auto;transform-origin:0 0}
+.cert-sheet.flat {aspect-ratio:768/543;background:#24252a}
+.proof p,.proof strong {font-size:14px}
+@media(max-width:520px){.proof {padding-top:36px}}
+.cert-mobile {display:none}
+@media(max-width:900px){.cert-mobile {display:flex;margin:0 auto 18px}}

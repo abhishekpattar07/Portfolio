@@ -59,14 +59,14 @@ export const awards = [
   [
     "Runner-Up",
     "ACUMEN 2026",
-    "Tech Trivathon",
+    "Tech Triviathon",
     "KLE’s P.C. Jabin Science College, Hubballi",
-    "Pavan Kadam and I competed as Team Insight Miner in February 2026.",
+    "Pavan Kadam and I competed as Team Insight Miner on 27 February 2026.",
   ],
   [
     "4th Place",
     "AI Arena 2.0",
-    "Inspection",
+    "Inception",
     blde,
     "As BCA students competing among 69 teams, we placed fourth in the IEEE student branch event on 25 March 2026.",
   ],

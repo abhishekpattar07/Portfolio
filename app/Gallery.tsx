@@ -284,8 +284,58 @@ export function Gallery({
   );
 }
 const ranks = [Trophy, Medal, Trophy, Award, Star, Medal];
+const certificates = ["invictus", "gameathon", "acumen", "arena"];
+
+function CertificateViewer({ initial }: { initial: number }) {
+  const [current, show] = useState(initial);
+  const [zoom, enlarge] = useState(false);
+  const [place, name, event, college, story] = awards[current];
+  const src = "/certificates/" + certificates[current] + ".webp";
+  const scan = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const img = scan.current;
+    if (!img || current !== 2) return;
+    // Project the photographed ACUMEN paper corners onto a flat page.
+    // Scale the translation and perspective terms with the rendered width.
+    const observer = new ResizeObserver(([entry]) => {
+      const s = entry.contentRect.width / 768;
+      if (s) img.style.transform = `matrix3d(.907347,-.103234,0,${-.000294974/s},
+        .057388,1.040044,0,${.000222052/s},0,0,1,0,${-26.073*s},${23.898*s},0,1)`;
+    });
+    observer.observe(img);
+    return () => observer.disconnect();
+  }, [current]);
+  function step(by: number) {
+    enlarge(false);
+    show((current + by + certificates.length) % certificates.length);
+  }
+  return (
+    <div className="proof">
+      <div className="proof-nav">
+        <button aria-label="Previous certificate" onClick={() => step(-1)}>←</button>
+        Certificate {current+1} of {certificates.length}
+        <button aria-label="Next certificate" onClick={() => step(1)}>→</button>
+      </div>
+      <h2 aria-live="polite">{name}</h2>
+      <em>{place} · {event}</em>
+      <div className="proof-scroll" key={src + zoom}>
+        <div className={current === 2 ? "cert-sheet flat" : "cert-sheet"} style={{width: zoom ? "200%" : "100%"}}>
+          <img ref={scan} src={src} alt={name + " · " + place + " certificate for Abhishek Pattar"} />
+        </div>
+      </div>
+      <div className="proof-nav">
+        <button onClick={() => enlarge(!zoom)}>{zoom ? "Fit to screen" : "Zoom in"}</button>
+        <a href={src} target="_blank" rel="noreferrer">Original photo ↗</a>
+      </div>
+      <p>{story}</p>
+      <strong>{college}</strong>
+    </div>
+  );
+}
+
 export function Honors({ open }: Props) {
   function details(i: number) {
+    if (i < certificates.length) return open(<CertificateViewer key={i} initial={i} />);
     const [place, name, event, col, desc] = awards[i];
     open(
       <>
@@ -338,8 +388,8 @@ export function Honors({ open }: Props) {
           <p>
             From a four-hour game build to a national reverse engineering win.
           </p>
-          <button className="btn" onClick={() => details(index)}>
-            View event details <ArrowRight />
+          <button className="btn" onClick={() => details(index % certificates.length)}>
+            View certificates <ArrowRight />
           </button>
         </div>
         <Robot pose="present" />
@@ -360,6 +410,7 @@ export function Honors({ open }: Props) {
           ))}
         </aside>
       </div>
+      <button className="btn cert-mobile" onClick={() => details(0)}>View certificates <ArrowRight /></button>
       <div className="honors">
         {awards.map((a, j) => {
           const i = (index + j) % awards.length,
