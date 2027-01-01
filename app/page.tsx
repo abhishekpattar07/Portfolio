@@ -35,7 +35,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { Journey } from "./Story";
 import { Robot } from "./Robot";
 import { Gallery, Honors } from "./Gallery";
-import { email, github, college, tech } from "./content";
+import { email, github, college, tech, work } from "./content";
 
 const nav = [
   "Home",
@@ -214,51 +214,52 @@ function Header({
     </header>
   );
 }
-function MonitorDashboard() {
-  const [active, setActive] = useState("home");
-  const [boot, setBoot] = useState(true);
+function MonitorDashboard({ motion }: { motion: boolean }) {
+  const [index, select] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [focused, focus] = useState(false);
   useEffect(() => {
-    const t = window.setTimeout(() => setBoot(false), 1200);
-    const watch = () => {
-      const sections = Array.from(document.querySelectorAll("main section"));
-      setActive(sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .42).at(-1)?.id || "home");
-    };
-    watch();
-    window.addEventListener("scroll", watch, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("scroll", watch); };
-  }, []);
-  const cards = [
-    ["JanaDrishti", "Civic technology", "#projects"],
-    ["StudentStay", "Student housing", "#projects"],
-    ["Splitly", "Expense sharing", "#projects"],
-    ["Achievements", "My milestones", "#achievements"],
-  ];
+    if (!motion || hover || focused) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && document.querySelector("#home.onscreen"))
+        select(i => (i + 1) % work.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [motion, hover, focused, index]);
+  const item = work[index];
   return (
-    <div className="ap-monitor" aria-label="Interactive portfolio dashboard">
+    <div className="ap-monitor" role="region" aria-label="Featured projects"
+      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      onFocus={() => focus(true)} onBlur={() => focus(false)}>
       <style>{`
-        .ap-monitor{position:absolute;left:48.5%;top:25.9%;width:34%;height:31%;clip-path:polygon(3.5% 9%,100% 0,97.5% 100%,0 100%);background:linear-gradient(135deg,#071323,#102b50);color:#fff;z-index:0;padding:3.1% 1.5% 1% 2%;display:flex;flex-direction:column;gap:.45em;font-size:clamp(7px,.85vw,16px);line-height:1.15;box-sizing:border-box;container-type:inline-size}
-        .ap-monitor .ap-status{display:flex;justify-content:space-between;color:#81e9b4;font:600 .75em monospace}
-        .ap-monitor .ap-status span:last-child{color:#a9c9f5}
-        .ap-monitor strong{font-size:1.35em;letter-spacing:-.03em}
-        .ap-monitor small{color:#a9c9f5;font-size:.8em}
-        .ap-monitor .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35em;flex:1;min-height:0}
-        .ap-monitor .ap-grid a{display:flex;flex-direction:column;justify-content:center;gap:.15em;background:#233d60;border:1px solid #52749b;border-radius:.35em;padding:.35em;color:#fff;text-decoration:none;font-size:.85em;min-width:0}
-        .ap-monitor .ap-grid a:hover,.ap-monitor .ap-grid a:focus-visible{background:#1759ac;outline:1px solid #a7d8ff}
-        .ap-monitor .ap-grid small{font-size:.8em}
-        .ap-monitor .ap-terminal{color:#81e9b4;font:.7em monospace}
-        @media(max-width:900px){.ap-monitor{font-size:clamp(5px,1.25vw,11px);gap:.25em}}
+        .ap-monitor{position:absolute;left:48.7%;top:26%;width:33.8%;height:30%;clip-path:polygon(3.5% 10%,100% 0,98% 100%,0 100%);background:radial-gradient(ellipse at 77% 65%,#185abe,transparent 58%),linear-gradient(130deg,#031028,#072758);color:white;container-type:size;transition:filter .5s}
+        .dim .ap-monitor{filter:brightness(.76)}
+        .ap-monitor .ap-bar{position:absolute;inset:17% 13% auto 10%;display:flex;justify-content:space-between;font:700 3cqw monospace;letter-spacing:.09em;color:#a2dfff}
+        .ap-monitor .ap-bar span{color:#68ffcd}
+        .ap-monitor a{position:absolute;inset:28% 6% 22% 10%;display:flex;justify-content:flex-start;text-align:left;align-items:center;color:white;text-decoration:none}
+        .ap-monitor b{display:block;font-size:min(6.4cqw,13cqh);letter-spacing:-.045em}
+        .ap-monitor small{display:block;margin-top:.65em;font-size:3.2cqw;color:#bce4ff}
+        .ap-monitor img{width:46%;height:95%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);position:absolute;right:0;filter:drop-shadow(0 2cqh 2cqh #00153899)}
+        .ap-monitor .ap-dots{position:absolute;inset:78% 20% 3% 20%;display:flex;justify-content:center}
+        .ap-monitor button{width:21%;display:grid;place-items:center;background:none;border:none;padding:0}
+        .ap-monitor button:before{content:"";width:5cqw;height:1.2cqw;border-radius:2em;background:#5976a4}
+        .ap-monitor button[aria-pressed=true]:before,.ap-monitor button:hover:before{background:#76edff;box-shadow:0 0 2cqw cyan}
+        .ap-monitor :focus-visible{outline:2px solid cyan}
+        @keyframes apReveal{from{opacity:.25;transform:translateY(6%)}}
+        html[data-motion=on] .ap-monitor a>*{animation:apReveal .55s ease-out}
       `}</style>
-      <div className="ap-status"><span>● SYSTEM ONLINE</span><span>AP OS</span></div>
-      {boot ? <><strong>AP / 01000001</strong><small>Initializing workspace…</small></> : <>
-        <strong>{active === "home" ? "Hello, I’m Abhishek." : "Explore " + (nav.find(n => link(n) === active) || "my work")}</strong>
-        <small>BCA Student · Developer · Problem Solver</small>
-        <div className="ap-grid">{cards.map(([name, desc, href]) => <a key={name} href={href}><b>{name}</b><small>{desc}</small></a>)}</div>
-        <div className="ap-terminal">&gt; Ready to innovate_</div>
-      </>}
+      <div className="ap-bar">AP OS / WORK <span>● ONLINE</span></div>
+      <a href={item.url} target="_blank" rel="noreferrer">
+        <div key={item.name}><b>{item.name}</b><small>Open project ↗</small></div>
+        <img key={index} src={index === 3 ? "/game.webp" : "/device" + index + ".webp"} alt="" />
+      </a>
+      <div className="ap-dots">{work.map((p,i) => <button key={p.name} aria-label={"Preview " + p.name}
+        aria-pressed={i === index} onClick={() => select(i)} />)}</div>
     </div>
   );
 }
-function Hero({ open, replay }: { open: Open; replay: () => void }) {
+
+function Hero({ open, replay, motion }: { motion: boolean; open: Open; replay: () => void }) {
   const portfolioUrl = new URL("/", window.location.href).href;
   const [lamp, light] = useState(true);
   const guide = () =>
@@ -283,7 +284,7 @@ function Hero({ open, replay }: { open: Open; replay: () => void }) {
   return (
     <section id="home" className={lamp ? "" : "dim"}>
       <div className="scene">
-        <MonitorDashboard />
+        <MonitorDashboard motion={motion} />
         <button
           className="lamp"
           title="Switch desk lamp"
@@ -690,7 +691,7 @@ export default function Portfolio() {
       <div inert={loading}>
         <Header motion={motion} changeMotion={changeMotion} />
         <main>
-          <Hero open={open} replay={() => load(true)} />
+          <Hero motion={motion} open={open} replay={() => load(true)} />
           <Journey />
           <Keys />
           <Gallery open={open} motion={motion} changeMotion={changeMotion} />
